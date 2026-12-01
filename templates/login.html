@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NyayaSetu | Secure Access</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        /* Specific overrides for Auth page to ensure full-screen centering */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0B1929 0%, #1a0505 100%);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-card">
+        <div class="auth-header">
+            <h1 id="auth-title">NYAYASETU</h1>
+            <p id="auth-subtitle">Professional AI Legal Defense</p>
+        </div>
+
+        <!-- Login Form -->
+        <div id="login-form">
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="login-email" class="form-control" placeholder="advocate@example.com" required>
+            </div>
+            <div class="form-group">
+                <label>Access Code / Password</label>
+                <input type="password" id="login-pass" class="form-control" placeholder="••••••••" required>
+            </div>
+            <button class="auth-btn" id="login-btn" onclick="handleAuth('login')">Enter Sanctuary</button>
+            <div class="auth-footer">
+                New to the platform? <a href="#" onclick="toggleMode('register')">Join the Network</a>
+            </div>
+        </div>
+
+        <!-- Register Form -->
+        <div id="register-form" style="display:none">
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="reg-email" class="form-control" placeholder="your@email.com" required>
+            </div>
+            <div class="form-group">
+                <label>New Access Code</label>
+                <input type="password" id="reg-pass" class="form-control" placeholder="••••••••" required>
+            </div>
+            <button class="auth-btn" id="reg-btn" onclick="handleAuth('register')">Create Profile</button>
+            <div class="auth-footer">
+                Already registered? <a href="#" onclick="toggleMode('login')">Access Account</a>
+            </div>
+        </div>
+
+        <div id="auth-error" style="color:#E74C3C; font-size:12px; margin-top:20px; text-align:center; display:none"></div>
+    </div>
+
+    <script>
+        // Check hash for direct register access
+        window.onload = () => {
+            if (window.location.hash === '#register') {
+                toggleMode('register');
+            }
+        };
+
+        function toggleMode(mode) {
+            const login = document.getElementById('login-form');
+            const reg = document.getElementById('register-form');
+            const title = document.getElementById('auth-title');
+            const sub = document.getElementById('auth-subtitle');
+            const error = document.getElementById('auth-error');
+            error.style.display = 'none';
+
+            if (mode === 'register') {
+                login.style.display = 'none';
+                reg.style.display = 'block';
+                title.innerText = 'JOIN NYAYASETU';
+                sub.innerText = 'Create your legal defense identity';
+            } else {
+                login.style.display = 'block';
+                reg.style.display = 'none';
+                title.innerText = 'NYAYASETU';
+                sub.innerText = 'Professional AI Legal Defense';
+            }
+        }
+
+        async function handleAuth(type) {
+            const email = type === 'login' ? document.getElementById('login-email').value : document.getElementById('reg-email').value;
+            const password = type === 'login' ? document.getElementById('login-pass').value : document.getElementById('reg-pass').value;
+            const btn = type === 'login' ? document.getElementById('login-btn') : document.getElementById('reg-btn');
+            const error = document.getElementById('auth-error');
+
+            if (!email || !password) {
+                error.innerText = "Please fill in all fields.";
+                error.style.display = 'block';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = "AUTHENTICATING...";
+            error.style.display = 'none';
+
+            try {
+                const response = await fetch(`/api/auth/${type}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    window.location.href = '/';
+                } else {
+                    error.innerText = data.message || "Authentication failed.";
+                    error.style.display = 'block';
+                    btn.disabled = false;
+                    btn.innerText = type === 'login' ? "Enter Sanctuary" : "Create Profile";
+                }
+            } catch (err) {
+                error.innerText = "Network error. Please try again.";
+                error.style.display = 'block';
+                btn.disabled = false;
+                btn.innerText = type === 'login' ? "Enter Sanctuary" : "Create Profile";
+            }
+        }
+    </script>
+</body>
+</html>

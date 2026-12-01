@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hearme AI / NyayaSetu</title>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="topbar">
+        <div style="display:flex;align-items:baseline;gap:4px">
+            <span class="brand">ನ್ಯಾಯಸೇತು</span>
+            <span class="brand-en">NyayaSetu</span>
+        </div>
+        <div class="lang-pill">
+            <label for="langSel">Lang:</label>
+            <select id="langSel" onchange="changeLang()">
+                <option value="en">English</option>
+                <option value="kn">ಕನ್ನಡ</option>
+                <option value="hi">हिन्दी</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- ===== HOME VIEW ===== -->
+    <div id="home-view">
+
+        <!-- LEFT: Hearme SOS -->
+        <div class="panel left-panel">
+            <div class="glass">
+                <span class="emblem">⚖️</span>
+                <div class="card-title" id="t-hearme">Hearme AI</div>
+                <div class="card-sub" id="t-hearme-sub">Immediate Legal Assistance</div>
+                <div class="rule"></div>
+                <div class="sos-wrap">
+                    <div class="sos-ring" id="sos-ring" onclick="toggleSOS()">
+                        <span class="sos-text" id="sos-label">SOS</span>
+                    </div>
+                    <div id="sos-badge" class="live-badge hidden">
+                        <span class="live-dot"></span>
+                        <span id="t-mic">MICROPHONE ACTIVE</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- RIGHT: NyayaSetu card or SOS Chat -->
+        <div class="panel right-panel">
+            <div class="glass" id="nyaya-card">
+                <span class="emblem">🏛️</span>
+                <div class="card-title" id="t-nyaya">NyayaSetu</div>
+                <div class="card-sub" id="t-nyaya-sub">Governance & Legal Support</div>
+                <div class="rule"></div>
+                <p id="t-nyaya-body" style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:20px">
+                    Your trusted bridge to legal aid, documentation, and governance in your language.
+                </p>
+                <button class="feature-btn" onclick="enterDash()" id="t-explore">Explore Features</button>
+            </div>
+
+            <!-- SOS Live Chat (shown during SOS) -->
+            <div class="glass hidden" id="sos-chat-card">
+                <div class="chat-h">
+                    <h3>🔴 Live Legal Link</h3>
+                    <span class="enc-tag">End-to-End Encrypted</span>
+                </div>
+                <div class="chat-hist" id="sos-hist">
+                    <div class="bubble ai">Hearme AI is active. Speak clearly. Everything is private and secure.</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== DASHBOARD VIEW ===== -->
+    <div id="dashboard-view" class="hidden">
+
+        <div class="dash-hdr">
+            <button class="back-btn" onclick="exitDash()">← Return to Home</button>
+            <div>
+                <div class="dash-title" id="t-workspace">NyayaSetu Workspace</div>
+                <div class="dash-sub">Select a module to begin</div>
+            </div>
+        </div>
+
+        <!-- FEATURE TILES -->
+        <div id="features-menu">
+            <div class="tile" onclick="openModule('doc')">
+                <div class="tile-icon">📄</div>
+                <h3 id="t-tile1">Legal Doc Simplifier</h3>
+                <p id="t-tile1d">Upload documents, get plain-language summaries, ask questions in any language.</p>
+            </div>
+            <div class="tile" onclick="openModule('roadmap')">
+                <div class="tile-icon">🗺️</div>
+                <h3 id="t-tile2">Legal Roadmap</h3>
+                <p id="t-tile2d">Describe your situation and get a clear, step-by-step legal action plan.</p>
+            </div>
+            <div class="tile" onclick="openModule('assistant')">
+                <div class="tile-icon">🧑‍⚖️</div>
+                <h3 id="t-tile3">Legal Assistant</h3>
+                <p id="t-tile3d">Ask any legal question — rights, court procedures, compliance — answered simply.</p>
+            </div>
+            <div class="tile" onclick="openModule('roleplay')">
+                <div class="tile-icon">🎭</div>
+                <h3 id="t-tile4">Court Roleplay</h3>
+                <p id="t-tile4d">Simulate courtroom arguments with AI opposing counsel and auto-generated defence strategy.</p>
+            </div>
+        </div>
+
+        <!-- DOC SIMPLIFIER VIEW -->
+        <div id="doc-view" class="hidden">
+            <button class="back-btn" style="margin-bottom:14px;align-self:flex-start" onclick="backToMenu()">← Back</button>
+            <div class="rag-layout">
+                <div class="doc-col">
+                    <div class="panel-box">
+                        <h4>Document Intelligence</h4>
+                        <div class="upload-z" id="upload-zone">
+                            <div class="up-icon">📂</div>
+                            <p>Drag & drop or browse a legal document</p>
+                            <button class="up-btn" onclick="simUpload()">Browse Files</button>
+                        </div>
+                        <div id="summary-area" class="hidden" style="margin-top:10px">
+                            <p style="font-size:11px;color:var(--gold);letter-spacing:1px;margin-bottom:6px">EXECUTIVE SUMMARY</p>
+                            <div class="summary-txt" id="summary-txt"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="doc-col">
+                    <div class="panel-box" style="flex:1;display:flex;flex-direction:column">
+                        <h4>Voice Interactive RAG Chat</h4>
+                        <div class="chat-area" id="rag-hist">
+                            <div class="bubble ai">Upload a document to begin. Ask questions in any language.</div>
+                        </div>
+                        <div id="rag-controls" class="hidden" style="margin-top:8px">
+                            <div class="input-row">
+                                <input type="text" id="rag-inp" placeholder="Ask about the document..." onkeypress="if(event.key==='Enter')sendRAG()">
+                                <button class="send-b" onclick="sendRAG()">➤</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GENERIC CHAT VIEW (Roadmap & Assistant) -->
+        <div id="generic-view" class="hidden">
+            <button class="back-btn" style="margin-bottom:14px;align-self:flex-start" onclick="backToMenu()">← Back</button>
+            <div class="panel-box" style="flex:1;display:flex;flex-direction:column;max-width:680px;margin:0 auto;width:100%">
+                <h4 id="chat-mode-title">Legal Assistant</h4>
+                <div class="chat-area" id="gen-hist" style="max-height:300px">
+                    <div class="bubble ai" id="gen-welcome">Welcome! How can I assist you?</div>
+                </div>
+                <div class="input-row" style="margin-top:10px">
+                    <input type="text" id="gen-inp" placeholder="Type your question..." onkeypress="if(event.key==='Enter')sendGen()">
+                    <button class="send-b" onclick="sendGen()">➤</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- COURT ROLEPLAY VIEW -->
+        <div id="rp-view" class="hidden">
+            <button class="back-btn" style="margin-bottom:14px;align-self:flex-start" onclick="backToMenu()">← Back</button>
+            <div id="rp-setup" class="rp-setup">
+                <div class="upload-z" style="max-width:400px;margin:0 auto 20px">
+                    <div class="up-icon">📁</div>
+                    <p>Upload case documents for simulation</p>
+                    <button class="up-btn" id="rp-attach-btn" onclick="simRPUpload()">Attach Case Files</button>
+                </div>
+                <button class="feature-btn" id="rp-start-btn"
+                    style="max-width:300px;margin:0 auto;opacity:0.4;pointer-events:none"
+                    onclick="startRP()">
+                    Start Courtroom Simulation
+                </button>
+            </div>
+            <div id="rp-active" class="rp-grid hidden">
+                <div class="rp-col opp">
+                    <h4>🔴 Opposing Counsel</h4>
+                    <div class="rp-txt" id="opp-txt">Awaiting proceeding...</div>
+                </div>
+                <div class="rp-col def">
+                    <h4>🛡️ Defence Strategy (AI Generated)</h4>
+                    <div class="rp-txt" id="def-txt">Scanning opposing arguments...</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

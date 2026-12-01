@@ -1,0 +1,642 @@
+/* =============================================
+   NYAYASETU — style.css
+   Theme: Antique Gold + Deep Navy + Crimson
+   Fonts: EB Garamond (serif) + Inter (sans) + Noto Sans Kannada
+============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;600&display=swap');
+
+:root {
+    --gold:        #C9A84C;
+    --gold2:       #e8c96a;
+    --crimson:     #8B1A1A;
+    --navy:        #0B1929;
+    --navy2:       #112236;
+    --parchment:   #F5F0E8;
+    --ink:         #1A1209;
+    --muted:       #7a7060;
+    --border:      rgba(201, 168, 76, 0.25);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--navy);
+    color: var(--parchment);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'EB Garamond', serif;
+}
+
+.hidden { display: none !important; }
+
+/* =============================================
+   TOP BAR
+============================================= */
+.topbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    background: rgba(11, 25, 41, 0.92);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+}
+
+.brand {
+    font-family: 'Noto Sans Kannada', 'EB Garamond', serif;
+    font-size: 15px;
+    letter-spacing: 1px;
+    color: var(--gold);
+}
+
+.brand-en {
+    font-family: 'EB Garamond', serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: rgba(201, 168, 76, 0.55);
+    margin-left: 8px;
+    text-transform: uppercase;
+}
+
+.lang-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201, 168, 76, 0.08);
+    border: 1px solid var(--border);
+    padding: 5px 14px;
+    border-radius: 20px;
+}
+
+.lang-pill label {
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 500;
+}
+
+.lang-pill select {
+    background: transparent;
+    border: none;
+    color: var(--gold);
+    font-size: 11px;
+    outline: none;
+    cursor: pointer;
+}
+
+.lang-pill select option {
+    background: #0B1929;
+    color: #F5F0E8;
+}
+
+/* =============================================
+   HOME VIEW — SPLIT SCREEN
+============================================= */
+#home-view {
+    display: flex;
+    height: 100vh;
+    padding-top: 48px;
+}
+
+.panel {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    position: relative;
+    transition: flex 0.5s ease;
+}
+
+.panel:hover { flex: 1.12; }
+
+.left-panel  { background: linear-gradient(160deg, #1a0505, #0d0303); }
+.right-panel { background: linear-gradient(160deg, #030a14, #0b1929); }
+
+.divider {
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    opacity: 0.4;
+    flex-shrink: 0;
+}
+
+/* =============================================
+   GLASS CARD
+============================================= */
+.glass {
+    background: rgba(0, 0, 0, 0.38);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 36px 28px;
+    text-align: center;
+    max-width: 300px;
+    width: 100%;
+    backdrop-filter: blur(12px);
+}
+
+.emblem {
+    font-size: 28px;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.card-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 26px;
+    color: var(--parchment);
+    margin-bottom: 4px;
+}
+
+.card-sub {
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.rule {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 20px;
+    opacity: 0.5;
+}
+
+/* =============================================
+   SOS BUTTON
+============================================= */
+.sos-wrap { margin-top: 8px; }
+
+.sos-ring {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #8B1A1A, #4a0808);
+    border: 2px solid var(--gold);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.sos-ring:hover { transform: scale(1.05); }
+
+.sos-ring.active {
+    background: linear-gradient(145deg, #1a3a8B, #08204a);
+    animation: sosPulse 1.5s infinite;
+}
+
+@keyframes sosPulse {
+    0%   { box-shadow: 0 0 0 0   rgba(201, 168, 76, 0.4); }
+    70%  { box-shadow: 0 0 0 18px rgba(201, 168, 76, 0);   }
+    100% { box-shadow: 0 0 0 0   rgba(201, 168, 76, 0);   }
+}
+
+.sos-text {
+    font-family: 'EB Garamond', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 2px;
+}
+
+.live-badge {
+    margin-top: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(201, 168, 76, 0.1);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: blink 1.2s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.2; }
+}
+
+/* =============================================
+   FEATURE BUTTON
+============================================= */
+.feature-btn {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 4px;
+    width: 100%;
+}
+
+.feature-btn:hover {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+/* =============================================
+   SOS LIVE CHAT CARD
+============================================= */
+#sos-chat-card {
+    padding: 20px 18px;
+    text-align: left;
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-h {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.chat-h h3 {
+    font-family: 'EB Garamond', serif;
+    font-size: 16px;
+    color: var(--parchment);
+}
+
+.enc-tag {
+    font-size: 10px;
+    color: var(--gold);
+    background: rgba(201, 168, 76, 0.1);
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 10px;
+}
+
+.chat-hist {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-right: 4px;
+}
+
+.chat-hist::-webkit-scrollbar { width: 3px; }
+.chat-hist::-webkit-scrollbar-thumb {
+    background: rgba(201, 168, 76, 0.3);
+    border-radius: 3px;
+}
+
+/* =============================================
+   CHAT BUBBLES (shared)
+============================================= */
+.bubble {
+    max-width: 85%;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.55;
+    animation: slideUp 0.25s ease;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0);   }
+}
+
+.bubble.user {
+    align-self: flex-end;
+    background: rgba(201, 168, 76, 0.12);
+    border: 1px solid rgba(201, 168, 76, 0.35);
+}
+
+.bubble.ai {
+    align-self: flex-start;
+    background: rgba(17, 34, 54, 0.9);
+    border: 1px solid var(--border);
+}
+
+/* =============================================
+   DASHBOARD
+============================================= */
+#dashboard-view {
+    min-height: 100vh;
+    padding: 72px 32px 32px;
+    background: var(--navy);
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.dash-hdr {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.back-btn {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--border);
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.back-btn:hover { background: rgba(201, 168, 76, 0.1); }
+
+.dash-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 24px;
+    color: var(--parchment);
+}
+
+.dash-sub {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+
+/* =============================================
+   FEATURE TILES GRID
+============================================= */
+#features-menu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+@media (max-width: 600px) {
+    #features-menu { grid-template-columns: 1fr; }
+}
+
+.tile {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: left;
+}
+
+.tile:hover {
+    border-color: rgba(201, 168, 76, 0.5);
+    background: rgba(201, 168, 76, 0.04);
+    transform: translateY(-3px);
+}
+
+.tile-icon { font-size: 22px; margin-bottom: 10px; }
+
+.tile h3 {
+    font-family: 'EB Garamond', serif;
+    font-size: 17px;
+    color: var(--gold);
+    margin-bottom: 6px;
+}
+
+.tile p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+/* =============================================
+   PANEL BOX (shared inner card)
+============================================= */
+.panel-box {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+}
+
+.panel-box h4 {
+    font-family: 'EB Garamond', serif;
+    font-size: 16px;
+    color: var(--gold);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* =============================================
+   DOC SIMPLIFIER
+============================================= */
+#doc-view {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.rag-layout {
+    display: flex;
+    gap: 20px;
+    flex: 1;
+}
+
+.doc-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+@media (max-width: 700px) {
+    .rag-layout { flex-direction: column; }
+}
+
+.upload-z {
+    border: 2px dashed rgba(201, 168, 76, 0.3);
+    border-radius: 8px;
+    padding: 28px;
+    text-align: center;
+}
+
+.upload-z .up-icon { font-size: 24px; margin-bottom: 8px; }
+
+.upload-z p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+.up-btn {
+    background: rgba(201, 168, 76, 0.08);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 8px 18px;
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.up-btn:hover {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.summary-txt {
+    font-size: 13px;
+    color: #c8c0b0;
+    line-height: 1.8;
+    font-family: 'EB Garamond', serif;
+    white-space: pre-line;
+}
+
+/* =============================================
+   CHAT AREA (RAG + Generic)
+============================================= */
+.chat-area {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 180px;
+    max-height: 260px;
+    padding-right: 4px;
+}
+
+.chat-area::-webkit-scrollbar { width: 3px; }
+.chat-area::-webkit-scrollbar-thumb {
+    background: rgba(201, 168, 76, 0.3);
+    border-radius: 3px;
+}
+
+/* =============================================
+   INPUT ROW
+============================================= */
+.input-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.input-row input {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--parchment);
+    padding: 9px 12px;
+    font-size: 13px;
+    outline: none;
+    font-family: 'Inter', sans-serif;
+}
+
+.input-row input:focus { border-color: var(--gold); }
+
+.send-b {
+    background: #1e3a8a;
+    color: #fff;
+    border: 1px solid #3b82f6;
+    padding: 0 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: all 0.2s;
+}
+
+.send-b:hover {
+    background: var(--gold);
+    color: var(--navy);
+    border-color: var(--gold);
+}
+
+/* =============================================
+   COURT ROLEPLAY
+============================================= */
+#rp-view {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.rp-setup {
+    text-align: center;
+    padding: 30px 0;
+}
+
+.rp-grid {
+    display: flex;
+    gap: 16px;
+    flex: 1;
+    margin-top: 16px;
+}
+
+@media (max-width: 700px) {
+    .rp-grid { flex-direction: column; }
+}
+
+.rp-col {
+    flex: 1;
+    border-radius: 10px;
+    padding: 16px;
+    border: 1px solid;
+}
+
+.rp-col.opp {
+    background: rgba(30, 10, 10, 0.5);
+    border-color: #3a1515;
+}
+
+.rp-col.def {
+    background: rgba(10, 20, 10, 0.5);
+    border-color: #1a3a1a;
+}
+
+.rp-col h4 {
+    font-family: 'EB Garamond', serif;
+    font-size: 15px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.rp-col.opp h4 { color: #ff6b6b; }
+.rp-col.def h4 { color: #6bff9e; }
+
+.rp-txt {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #c8c0b0;
+    font-family: 'EB Garamond', serif;
+    min-height: 120px;
+    white-space: pre-line;
+}

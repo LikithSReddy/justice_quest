@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NyayaSetu: Justice Quest | Interactive Legal Simulation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/quest.css') }}">
+</head>
+<body>
+
+    <div class="topbar">
+        <a href="/" class="brand-wrapper">
+            <span class="brand">ನ್ಯಾಯಸೇತು</span>
+            <span class="brand-en">NyayaSetu: Justice Quest</span>
+        </a>
+        <div class="mode-tabs">
+            {% if current_user.is_authenticated %}
+            <button class="mode-pill active" id="pill-quest" onclick="switchAppMode('quest')">🎮 Justice Quest</button>
+            <button class="mode-pill" id="pill-realworld" onclick="switchAppMode('realworld')">⚖️ Real-World AI</button>
+            <button class="mode-pill" id="pill-sos" onclick="switchAppMode('sos')">🚨 Hearme SOS</button>
+            {% endif %}
+        </div>
+        <div style="display:flex; align-items:center; gap:20px;">
+            <div class="lang-pill">
+                <label for="langSel">Lang:</label>
+                <select id="langSel" onchange="changeLang()">
+                    <option value="en">English</option>
+                    <option value="kn">ಕನ್ನಡ</option>
+                    <option value="hi">हिन्दी</option>
+                </select>
+            </div>
+            <div class="auth-actions">
+                {% if current_user.is_authenticated %}
+                    <span style="font-size:12px; color:var(--muted)">{{ current_user.email }}</span>
+                    <a href="/api/auth/logout" class="auth-link" onclick="event.preventDefault(); logoutUser();">Logout</a>
+                {% else %}
+                    <a href="/login" class="auth-link">Login</a>
+                    <a href="/login#register" class="auth-link" style="border:1px solid var(--gold); padding:4px 12px; border-radius:15px;">Join</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== JUSTICE QUEST GAME SHELL (Authenticated) ===== -->
+    <div id="quest-shell" class="hidden">
+        <div class="jq-subnav">
+            <button class="jq-nav-btn active" id="nav-tab-command" onclick="showQuestTab('tab-command')">🏰 Command Deck</button>
+            <button class="jq-nav-btn" id="nav-tab-map" onclick="showQuestTab('tab-map')">🗺️ World of Justice</button>
+            <button class="jq-nav-btn" id="nav-tab-simulator" onclick="showQuestTab('tab-simulator')">🧠 AI Case Simulator</button>
+            <button class="jq-nav-btn" id="nav-tab-beyond" onclick="showQuestTab('tab-beyond')">🌍 Beyond the Game</button>
+        </div>
+
+        <!-- TAB 1: COMMAND DECK -->
+        <div id="tab-command">
+            <div class="jq-hero-grid">
+                <div class="jq-glass">
+                    <div class="player-banner">
+                        <div class="avatar-orb" id="jq-avatar">🧑</div>
+                        <div style="flex:1;">
+                            <span class="lvl-badge" id="jq-lvl-badge">LEVEL 1 — CITIZEN</span>
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <h2 id="jq-player-name" style="font-family:'Cinzel', serif; color:var(--jq-ivory);">Citizen</h2>
+                                <button class="jq-btn-outline" style="padding:2px 8px; font-size:11px;" onclick="toggleProfileEdit()">✏️ Edit</button>
+                            </div>
+                            <div id="profile-edit-box" class="hidden" style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+                                <input type="text" id="edit-name-inp" placeholder="Display Name" style="background:#0b1523; color:#fff; border:1px solid var(--jq-border); padding:4px 8px; border-radius:6px; font-size:12px;">
+                                <select id="edit-avatar-sel" style="background:#0b1523; color:#fff; border:1px solid var(--jq-border); padding:4px 8px; border-radius:6px; font-size:12px;">
+                                    <option value="citizen">🧑 Citizen</option>
+                                    <option value="investigator">🕵️ Investigator</option>
+                                    <option value="advocate">⚖️ Advocate</option>
+                                    <option value="scholar">🎓 Scholar</option>
+                                </select>
+                                <button class="jq-btn-primary" style="padding:4px 10px; font-size:11px;" onclick="savePlayerProfile()">Save</button>
+                            </div>
+                            <div id="jq-lvl-desc" style="font-size:12px; color:var(--jq-muted);">Basic legal awareness</div>
+                            <div class="xp-bar-wrap"><div class="xp-bar-fill" id="jq-xp-fill" style="width:0%"></div></div>
+                            <div id="jq-xp-text" style="font-size:11.5px; color:var(--jq-gold);">0 XP</div>
+                        </div>
+                    </div>
+                    <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+                        <button class="jq-btn-primary" id="btn-continue-journey">▶ Continue Journey</button>
+                        <button class="jq-btn-outline" onclick="showQuestTab('tab-map')">🗺️ Open Justice Map</button>
+                        <button class="jq-btn-outline" onclick="showQuestTab('tab-simulator')">🧠 AI Case Simulator</button>
+                    </div>
+                </div>
+
+                <div class="jq-glass">
+                    <div style="font-size:11px; color:var(--jq-gold); font-weight:700; letter-spacing:1px; margin-bottom:6px;">⚡ DAILY JUSTICE CHALLENGE</div>
+                    <div id="daily-challenge-box">Loading daily challenge...</div>
+                </div>
+            </div>
+
+            <div class="jq-stats-row">
+                <div class="stat-card"><div class="stat-val" id="stat-missions">0/8</div><div class="stat-lbl">Missions Completed</div></div>
+                <div class="stat-card"><div class="stat-val" id="stat-pct">0%</div><div class="stat-lbl">Quest Completion</div></div>
+                <div class="stat-card"><div class="stat-val" id="stat-evidence">0</div><div class="stat-lbl">Evidence Clues Found</div></div>
+                <div class="stat-card"><div class="stat-val" id="stat-docs">0</div><div class="stat-lbl">Docs Simplified</div></div>
+            </div>
+
+            <div class="section-hdr">
+                <span>⚖️ Explore Legal Missions</span>
+                <span style="font-size:12px; font-family:'Inter', sans-serif; color:var(--jq-muted);">Fictional scenarios • Real-world legal awareness</span>
+            </div>
+            <div class="missions-grid" id="missions-grid"></div>
+
+            <div class="dash-bottom-grid">
+                <div class="jq-glass">
+                    <h3 style="font-family:'Cinzel', serif; color:var(--jq-ivory); margin-bottom:12px;">🏅 Achievement Badges</h3>
+                    <div class="badges-grid" id="badges-grid"></div>
+                </div>
+                <div class="jq-glass">
+                    <h3 style="font-family:'Cinzel', serif; color:var(--jq-ivory); margin-bottom:12px;">📚 Learning Progress</h3>
+                    <div id="learning-history-box"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: WORLD OF JUSTICE MAP -->
+        <div id="tab-map" class="hidden">
+            <div class="jq-glass" style="margin-bottom:16px;">
+                <h2 style="font-family:'Cinzel', serif; color:var(--jq-ivory); margin-bottom:6px;">🗺️ World of Justice</h2>
+                <p style="font-size:13px; color:var(--jq-muted); margin-bottom:14px;">Click any district on the map to inspect its legal domain and launch missions.</p>
+                <div class="world-map-board" id="world-map-board">
+                    <div class="map-grid-lines"></div>
+                </div>
+            </div>
+            <div class="jq-glass" id="map-location-detail">
+                <p style="font-size:13px; color:var(--jq-muted);">Select a location pin above to view its missions and learning topics.</p>
+            </div>
+        </div>
+
+        <!-- TAB 3: ADAPTIVE AI CASE SIMULATOR -->
+        <div id="tab-simulator" class="hidden">
+            <div class="jq-glass" style="margin-bottom:16px;">
+                <div style="font-size:11px; color:var(--jq-gold); letter-spacing:1px;">SIGNATURE FEATURE</div>
+                <h2 style="font-family:'Cinzel', serif; color:var(--jq-ivory); margin:4px 0 10px;">🧠 NyayaSetu Adaptive AI Case Simulator</h2>
+                <p style="font-size:13px; color:var(--jq-muted); margin-bottom:14px;">Investigate a fictional situation, ask natural-language questions backed by RAG, and submit your analysis for expert-rubric evaluation and adaptive mission recommendations.</p>
+                <div id="sim-scenario-list" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;"></div>
+                <div id="sim-situation-box" style="background:rgba(255,255,255,0.03); border:1px solid var(--jq-border); padding:16px; border-radius:12px;"></div>
+            </div>
+
+            <div class="dash-bottom-grid">
+                <div class="jq-glass">
+                    <h4 style="color:var(--jq-gold); margin-bottom:8px;">1. Investigate via RAG Q&A</h4>
+                    <div style="display:flex; gap:8px; margin-bottom:10px;">
+                        <input type="text" id="sim-q-inp" class="form-control" style="flex:1; background:#0b1523; color:#fff; border:1px solid var(--jq-border); padding:9px 12px; border-radius:8px;" placeholder="Ask about rights, timelines, or procedures...">
+                        <button class="jq-btn-outline" onclick="askSimulatorQuestion()">Ask AI</button>
+                    </div>
+                    <div id="sim-qa-out" class="hidden" style="background:rgba(255,255,255,0.03); padding:12px; border-radius:10px; font-size:12.5px; color:var(--jq-ivory);"></div>
+                </div>
+
+                <div class="jq-glass">
+                    <h4 style="color:var(--jq-gold); margin-bottom:8px;">2. Submit Legal Action Analysis</h4>
+                    <textarea id="sim-eval-inp" rows="4" style="width:100%; background:#0b1523; color:#fff; border:1px solid var(--jq-border); padding:10px; border-radius:8px; font-size:13px; margin-bottom:10px;" placeholder="Explain what evidence you would preserve, what risks to avoid, and which lawful steps/portals to use..."></textarea>
+                    <button class="jq-btn-primary" onclick="submitSimulatorEvaluation()">Evaluate My Understanding</button>
+                    <div id="sim-eval-result" class="hidden" style="margin-top:14px; padding-top:12px; border-top:1px solid var(--jq-border);"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: BEYOND THE GAME -->
+        <div id="tab-beyond" class="hidden">
+            <div class="jq-glass" style="margin-bottom:18px;">
+                <h2 style="font-family:'Cinzel', serif; color:var(--jq-ivory);">🌍 Beyond the Game — Real-World Legal Awareness</h2>
+                <p style="font-size:13px; color:var(--jq-muted); margin-top:6px;">
+                    NyayaSetu: Justice Quest is an educational platform. It does <strong>not</strong> file complaints, provide legal representation, or resolve real disputes. Use these verified official Government of India &amp; Legal Services portals for real-world help:
+                </p>
+            </div>
+            <div class="jq-stats-row" id="beyond-impact-row"></div>
+            <div class="missions-grid" id="beyond-portals-grid"></div>
+        </div>
+
+        <!-- MISSION PLAYROOM -->
+        <div id="mission-playroom" class="hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+                <div>
+                    <button class="jq-btn-outline" onclick="exitPlayroom()">← Back to Dashboard</button>
+                    <span id="pr-loc" style="font-size:12px; color:var(--jq-gold); margin-left:12px;"></span>
+                </div>
+                <div style="display:flex; gap:12px; align-items:center;">
+                    <span id="pr-trust" class="lvl-badge" style="margin:0;">Trust & Readiness: 50%</span>
+                    <button class="jq-btn-outline" id="pr-restart-btn">↻ Restart</button>
+                </div>
+            </div>
+
+            <h2 id="pr-title" style="font-family:'Cinzel', serif; color:var(--jq-ivory); margin-bottom:14px;">Mission Title</h2>
+
+            <div class="playroom-grid">
+                <div>
+                    <div class="dialogue-box" id="pr-dialogue-box"></div>
+                    <h3 style="font-family:'Cinzel', serif; color:var(--jq-ivory); margin-bottom:10px;">🔎 Evidence Investigation Board</h3>
+                    <div id="pr-evidence-board"></div>
+                </div>
+
+                <div class="jq-glass companion-panel">
+                    <h4 style="color:var(--jq-gold); margin-bottom:8px;">🤖 AI Justice Companion (Game Mode)</h4>
+                    <div class="companion-msgs" id="companion-msgs"></div>
+                    <div class="input-row" style="margin-top:10px;">
+                        <input type="text" id="companion-inp" placeholder="Ask for hints or legal concepts..." onkeypress="if(event.key==='Enter')sendCompanionQuery()">
+                        <button class="send-b" onclick="sendCompanionQuery()">➤</button>
+                    </div>
+                    <div class="disclaimer-bar">
+                        Educational simulation only. Does not constitute legal advice or representation.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== HOME VIEW (Public) ===== -->
+    <div id="home-view">
+        <div class="panel left-panel">
+            <div class="glass">
+                <span class="emblem">⚖️</span>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div class="card-title" id="t-hearme">Hearme AI</div>
+                    <button class="hist-btn" onclick="showPanicHistory()" title="View SOS History">🕒 History</button>
+                </div>
+                <div class="card-sub" id="t-hearme-sub">Immediate Legal Assistance</div>
+                <div class="rule"></div>
+                <div class="sos-wrap">
+                    <div class="sos-ring" id="sos-ring" onclick="toggleSOS()">
+                        <span class="sos-text" id="sos-label">SOS</span>
+                    </div>
+                    <div id="sos-badge" class="live-badge hidden">
+                        <span class="live-dot"></span>
+                        <span id="t-mic">MICROPHONE ACTIVE</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="panel right-panel">
+            <div class="glass" id="nyaya-card">
+                <span class="emblem">🏛️</span>
+                <div class="card-title" id="t-nyaya">NyayaSetu</div>
+                <div class="card-sub" id="t-nyaya-sub">Governance & Legal Support</div>
+                <div class="rule"></div>
+                <p id="t-nyaya-body" style="font-size:13px; color:var(--muted); line-height:1.6; margin-bottom:20px">
+                    Your trusted bridge to legal aid, documentation, and governance in your language.
+                </p>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button class="feature-btn" onclick="switchAppMode('quest')">🎮 Play Justice Quest</button>
+                    <button class="feature-btn" onclick="enterDash()" id="t-explore" style="background:transparent; border:1px solid var(--gold); color:var(--gold);">Real-World AI</button>
+                </div>
+            </div>
+
+            <!-- SOS Live Chat (shown during SOS) -->
+            <div class="glass hidden" id="sos-chat-card">
+                <div class="chat-h">
+                    <h3>🔴 Live Legal Link</h3>
+                    <button class="dismiss-btn" onclick="dismissSOS()">Dismiss</button>
+                </div>
+                <div class="chat-hist" id="sos-hist">
+                    <div class="bubble ai">Hearme AI is active. Speak clearly. Everything is private and secure.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== DASHBOARD VIEW (Session Protected) ===== -->
+    <div id="dashboard-view" class="hidden">
+        <div class="dash-hdr">
+            <button class="back-btn" onclick="exitDash()">← Return to Home</button>
+            <div>
+                <div class="dash-title" id="t-workspace">NyayaSetu Workspace</div>
+                <div class="dash-sub">Select a module to begin</div>
+            </div>
+        </div>
+
+        <!-- FEATURE TILES -->
+        <div id="features-menu">
+            <div class="tile" onclick="openModule('doc')">
+                <div class="tile-icon">📄</div>
+                <h3 id="t-tile1">Legal Doc Simplifier</h3>
+                <p id="t-tile1d">Upload documents, get plain-language summaries, ask questions in any language.</p>
+            </div>
+            <div class="tile" onclick="openModule('roadmap')">
+                <div class="tile-icon">🗺️</div>
+                <h3 id="t-tile2">Legal Roadmap</h3>
+                <p id="t-tile2d">Describe your situation and get a clear, step-by-step legal action plan.</p>
+            </div>
+            <div class="tile" onclick="openModule('assistant')">
+                <div class="tile-icon">🧑‍⚖️</div>
+                <h3 id="t-tile3">Legal Assistant</h3>
+                <p id="t-tile3d">Ask any legal question — rights, court procedures, compliance — answered simply.</p>
+            </div>
+            <div class="tile" onclick="openModule('roleplay')">
+                <div class="tile-icon">🎭</div>
+                <h3 id="t-tile4">Courtroom Assistant</h3>
+                <p id="t-tile4d">Real-time argument strategy during hearings using your evidence and case history.</p>
+            </div>
+        </div>
+
+        <!-- DOC SIMPLIFIER VIEW -->
+        <div id="doc-view" class="module-view hidden">
+            <button class="back-btn" style="margin-bottom:14px; align-self:flex-start" onclick="backToMenu()">← Back to Menu</button>
+            <div class="rag-layout">
+                <div class="doc-col">
+                    <div class="panel-box">
+                        <h4>Document Intelligence</h4>
+                        <div class="upload-z" id="upload-zone">
+                            <div class="up-icon">📄</div>
+                            <p>Upload document for instant simplification</p>
+                            <input type="file" id="doc-upload-file" hidden onchange="autoSimplifyDoc(event)">
+                            <button class="up-btn" onclick="document.getElementById('doc-upload-file').click()">Select Document</button>
+                        </div>
+                        <div id="summary-area" class="hidden" style="margin-top:10px">
+                            <p style="font-size:11px; color:var(--gold); letter-spacing:1px; margin-bottom:10px">EXECUTIVE SUMMARY</p>
+                            <div class="summary-txt" id="summary-txt"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="doc-col">
+                    <div class="panel-box" style="flex:1; display:flex; flex-direction:column">
+                        <h4>Interactive Legal Discovery</h4>
+                        <div class="chat-area" id="rag-hist">
+                            <div class="bubble ai">Upload documents to enable evidence-based questioning.</div>
+                        </div>
+                        <div class="input-row">
+                            <input type="text" id="rag-inp" placeholder="Ask about the evidence..." onkeypress="if(event.key==='Enter')sendRAG()">
+                            <button class="mic-btn" id="mic-rag" onclick="toggleMic('rag-inp')" title="Speak your query">🎤</button>
+                            <button class="send-b" onclick="sendRAG()">➤</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GENERIC CHAT VIEW (Roadmap & Assistant) -->
+        <div id="generic-view" class="module-view hidden">
+            <button class="back-btn" style="margin-bottom:14px; align-self:flex-start" onclick="backToMenu()">← Back</button>
+            <div class="panel-box" style="flex:1; display:flex; flex-direction:column; max-width:800px; margin:0 auto; width:100%">
+                <h4 id="chat-mode-title">Legal AI</h4>
+                <div class="chat-area" id="gen-hist">
+                    <div class="bubble ai" id="gen-welcome">Welcome! How can I assist you today?</div>
+                </div>
+                <div class="input-row">
+                    <input type="text" id="gen-inp" placeholder="Type your query..." onkeypress="if(event.key==='Enter')sendGen()">
+                    <button class="mic-btn" id="mic-gen" onclick="toggleMic('gen-inp')" title="Speak your query">🎤</button>
+                    <button class="send-b" onclick="sendGen()">➤</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- COURTROOM ASSISTANT VIEW (REAL-TIME) -->
+        <div id="rp-view" class="module-view hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                <button class="back-btn" onclick="backToMenu()">← Exit Courtroom</button>
+                <div style="display:flex; gap:15px; align-items:center;">
+                    <label class="accessibility-toggle">
+                        <input type="checkbox" id="ttsToggle"> 🔊 Audio Feedback
+                    </label>
+                    <button class="back-btn" id="courtStartBtn" onclick="toggleCourtRecording()" style="border-color:var(--crimson); color:var(--crimson);">
+                        Start Real-time Analysis
+                    </button>
+                </div>
+            </div>
+
+            <div class="panel-box" style="margin-bottom:15px; background:rgba(212,175,55,0.05)">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <p style="font-size:12px; color:var(--muted)">📁 Prepare Case Context (Evidence, History, Pleadings)</p>
+                    <input type="file" id="court-upload-file" multiple hidden onchange="handleFileSelect(event)">
+                    <button class="up-btn" onclick="document.getElementById('court-upload-file').click()" style="padding:4px 15px; font-size:11px">Upload Case History</button>
+                </div>
+            </div>
+
+            <div class="rp-grid">
+                <div class="rp-col opp">
+                    <h4>🔴 Opposing Counsel Feed</h4>
+                    <div class="feed-content" id="opp-txt">Awaiting transcription...</div>
+                </div>
+                <div class="rp-col def">
+                    <h4>🛡️ Defence Strategy (AI)</h4>
+                    <div class="feed-content" id="def-txt">Analyzing proceedings...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MODALS ===== -->
+    <div id="panic-history-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-hdr">
+                <h3>Hearme AI History</h3>
+                <button class="close-modal" onclick="closePanicHistory()">×</button>
+            </div>
+            <div id="panic-history-list" class="modal-body">
+                <!-- History items injected here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const AUTHENTICATED = {{ 'true' if current_user.is_authenticated else 'false' }};
+    </script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/quest.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,819 @@
+/* =============================================
+   NYAYASETU PREMIUM — style.css
+   Theme: Antique Gold + Deep Navy + Crimson
+   Fonts: EB Garamond (serif) + Inter (sans) + Noto Sans Kannada
+============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;600&display=swap');
+
+:root {
+    --gold:        #C9A84C;
+    --gold2:       #e8c96a;
+    --crimson:     #8B1A1A;
+    --navy:        #0B1929;
+    --navy2:       #112236;
+    --parchment:   #F5F0E8;
+    --ink:         #1A1209;
+    --muted:       #7a7060;
+    --border:      rgba(201, 168, 76, 0.25);
+    --panic-red:   #C0392B;
+    --success-green: #27ae60;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--navy);
+    color: var(--parchment);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'EB Garamond', serif;
+}
+
+.hidden { display: none !important; }
+
+/* =============================================
+   TOP BAR
+============================================= */
+.topbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    background: rgba(11, 25, 41, 0.92);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+}
+
+.brand-wrapper {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    text-decoration: none;
+}
+
+.brand {
+    font-family: 'Noto Sans Kannada', 'EB Garamond', serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    color: var(--gold);
+}
+
+.brand-en {
+    font-family: 'EB Garamond', serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: rgba(201, 168, 76, 0.55);
+    margin-left: 8px;
+    text-transform: uppercase;
+}
+
+.lang-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201, 168, 76, 0.08);
+    border: 1px solid var(--border);
+    padding: 5px 14px;
+    border-radius: 20px;
+}
+
+.lang-pill label {
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 500;
+}
+
+.lang-pill select {
+    background: transparent;
+    border: none;
+    color: var(--gold);
+    font-size: 11px;
+    outline: none;
+    cursor: pointer;
+}
+
+.auth-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.auth-link {
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.auth-link:hover {
+    color: var(--parchment);
+}
+
+/* =============================================
+   HOME VIEW — SPLIT SCREEN
+============================================= */
+#home-view {
+    display: flex;
+    height: 100vh;
+    padding-top: 48px;
+}
+
+.panel {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    position: relative;
+    transition: flex 0.5s ease;
+}
+
+.panel:hover { flex: 1.12; }
+
+.left-panel  { background: linear-gradient(160deg, #1a0505, #0d0303); }
+.right-panel { background: linear-gradient(160deg, #030a14, #0b1929); }
+
+.divider {
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    opacity: 0.4;
+    flex-shrink: 0;
+}
+
+/* =============================================
+   GLASS CARD
+============================================= */
+.glass {
+    background: rgba(0, 0, 0, 0.38);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 36px 28px;
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.emblem {
+    font-size: 32px;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.card-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 28px;
+    color: var(--parchment);
+    margin-bottom: 4px;
+}
+
+.card-sub {
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.rule {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 20px;
+    opacity: 0.5;
+}
+
+/* =============================================
+   SOS BUTTON
+============================================= */
+.sos-wrap { margin-top: 8px; }
+
+.sos-ring {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #8B1A1A, #4a0808);
+    border: 3px solid var(--gold);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 0 20px rgba(139, 26, 26, 0.4);
+}
+
+.sos-ring:hover { transform: scale(1.05); }
+
+.sos-ring.active {
+    background: linear-gradient(145deg, #1a3a8B, #08204a);
+    animation: sosPulse 1.5s infinite;
+}
+
+@keyframes sosPulse {
+    0%   { box-shadow: 0 0 0 0   rgba(201, 168, 76, 0.4); }
+    70%  { box-shadow: 0 0 0 25px rgba(201, 168, 76, 0);   }
+    100% { box-shadow: 0 0 0 0   rgba(201, 168, 76, 0);   }
+}
+
+.sos-text {
+    font-family: 'EB Garamond', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 2px;
+}
+
+/* =============================================
+   SOS CHAT CARD
+============================================= */
+#sos-chat-card {
+    padding: 15px;
+    text-align: left;
+    max-height: 550px; /* Increased height */
+    height: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-h {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.chat-h h3 {
+    font-family: 'EB Garamond', serif;
+    font-size: 18px;
+    color: var(--parchment);
+}
+
+/* =============================================
+   DASHBOARD
+============================================= */
+#dashboard-view {
+    min-height: 100vh;
+    padding: 85px 32px 32px;
+    background: var(--navy);
+    display: flex;
+    flex-direction: column;
+}
+
+.dash-hdr {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.back-btn {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.back-btn:hover { background: rgba(201, 168, 76, 0.15); }
+
+.dash-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 28px;
+    color: var(--parchment);
+    letter-spacing: 0.5px;
+}
+
+.dash-sub {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* =============================================
+   FEATURE TILES GRID
+============================================= */
+#features-menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.tile {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 30px 25px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+}
+
+.tile:hover {
+    border-color: var(--gold);
+    background: rgba(201, 168, 76, 0.06);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.tile-icon { font-size: 28px; margin-bottom: 12px; }
+
+.tile h3 {
+    font-family: 'EB Garamond', serif;
+    font-size: 20px;
+    color: var(--gold);
+    margin-bottom: 8px;
+}
+
+.tile p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* Locked Tile State */
+.tile.locked {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.tile.locked:hover {
+    transform: none;
+    border-color: var(--border);
+    background: rgba(255,255,255,0.03);
+}
+
+.lock-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* =============================================
+   INNER MODULE VIEWS
+============================================= */
+.module-view {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.panel-box {
+    background: rgba(11, 34, 54, 0.6);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    max-height: 85vh; /* Prevent modal/panel from growing forever */
+}
+
+.panel-box h4 {
+    font-family: 'EB Garamond', serif;
+    font-size: 18px;
+    color: var(--gold);
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    letter-spacing: 0.5px;
+}
+
+/* =============================================
+   COURT ROLEPLAY (SPECIAL GRID)
+============================================= */
+.rp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    flex: 1;
+    overflow: hidden;
+}
+
+.rp-col {
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    max-height: 60vh; /* Prevent it from taking infinite height */
+}
+
+.rp-col.opp { background: rgba(139, 26, 26, 0.05); border-color: rgba(139, 26, 26, 0.3); }
+.rp-col.def { background: rgba(39, 174, 96, 0.05); border-color: rgba(39, 174, 96, 0.3); }
+
+.rp-col h4 {
+    font-family: 'EB Garamond', serif;
+    font-size: 18px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.rp-col.opp h4 { color: #E74C3C; }
+.rp-col.def h4 { color: #2ECC71; }
+
+.feed-content {
+    flex: 1;
+    overflow-y: auto;
+    background: rgba(0,0,0,0.2);
+    padding: 15px;
+    border-radius: 8px;
+    font-family: 'EB Garamond', serif;
+    font-size: 16px;
+    line-height: 1.7;
+    white-space: pre-line;
+    color: #e0e0e0;
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+
+.session-start {
+    font-size: 11px;
+    color: var(--gold);
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    opacity: 0.7;
+}
+
+.transcript-line {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed rgba(201,168,76,0.1);
+}
+
+.live-tag {
+    font-size: 9px;
+    color: var(--crimson);
+    background: rgba(139,26,26,0.1);
+    padding: 1px 4px;
+    border-radius: 3px;
+    margin-left: 5px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.strategy-block {
+    background: rgba(39, 174, 96, 0.08);
+    border-left: 3px solid var(--gold);
+    padding: 12px;
+    margin-bottom: 18px;
+    border-radius: 0 8px 8px 0;
+    transition: all 0.3s ease;
+}
+
+.strategy-block b { color: var(--gold); }
+
+/* =============================================
+   AUTH PAGES (LOGIN/REGISTER)
+============================================= */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0B1929 0%, #1a0505 100%);
+    padding: 20px;
+}
+
+.auth-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-header h1 {
+    font-size: 32px;
+    color: var(--gold);
+    margin-bottom: 8px;
+}
+
+.auth-header p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.form-control {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 15px;
+    color: var(--parchment);
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-control:focus {
+    border-color: var(--gold);
+    background: rgba(255,255,255,0.08);
+}
+
+.auth-btn {
+    width: 100%;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.auth-btn:hover {
+    background: var(--gold2);
+    transform: translateY(-2px);
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.auth-footer a {
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* =============================================
+   UTILITIES & ANIMATIONS
+============================================= */
+.bubble {
+    width: fit-content;
+    max-width: 95%;
+    padding: 15px 20px;
+    border-radius: 14px;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    white-space: pre-wrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.chat-hist {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) transparent;
+}
+
+.chat-hist::-webkit-scrollbar { width: 4px; }
+.chat-hist::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+.bubble.user { align-self: flex-end; background: rgba(201, 168, 76, 0.15); border: 1px solid var(--gold); }
+.bubble.ai { align-self: flex-start; background: rgba(17, 34, 54, 0.8); border: 1px solid var(--border); }
+
+.input-row { display: flex; gap: 10px; margin-top: 15px; }
+.input-row input {
+    flex: 1;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    outline: none;
+}
+
+.chat-area {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 15px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 250px;
+    max-height: 500px; /* Constrain roadmap height to prevent screen bleed */
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) transparent;
+}
+
+.chat-area::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-area::-webkit-scrollbar-thumb {
+    background: var(--gold);
+    border-radius: 10px;
+}
+
+.send-b {
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    padding: 0 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    min-height: 40px;
+}
+
+/* =============================================
+   SOS HISTORY & MODAL STYLES
+============================================= */
+.hist-btn {
+    background: rgba(201, 168, 76, 0.1);
+    border: 1px solid var(--border);
+    color: var(--gold);
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.hist-btn:hover { background: rgba(201, 168, 76, 0.2); }
+
+.dismiss-btn {
+    background: transparent;
+    border: 1px solid var(--crimson);
+    color: var(--crimson);
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 11px;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+.dismiss-btn:hover { background: var(--crimson); color: white; }
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: var(--navy2);
+    border: 1px solid var(--gold);
+    border-radius: 15px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 50px rgba(201, 168, 76, 0.2);
+}
+
+.modal-hdr {
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-hdr h3 { color: var(--gold); font-size: 24px; margin: 0; }
+
+.close-modal {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.modal-body {
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.history-item {
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.03);
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 3px solid var(--gold);
+}
+
+.hist-time {
+    font-size: 11px;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.hist-body p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+    color: var(--parchment);
+}
+
+.loading { text-align: center; color: var(--gold); padding: 40px; }
+
+/* Mic & STT Styles */
+.mic-btn {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    margin-right: 5px;
+}
+
+.mic-btn.recording {
+    background: var(--crimson) !important;
+    border-color: var(--crimson) !important;
+    color: white !important;
+    animation: mic-pulse 1.5s infinite;
+}
+
+@keyframes mic-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(220, 20, 60, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(220, 20, 60, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(220, 20, 60, 0); }
+}

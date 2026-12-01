@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NyayaSetu | Premium Legal Assistance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="topbar">
+        <a href="/" class="brand-wrapper">
+            <span class="brand">ನ್ಯಾಯಸೇತು</span>
+            <span class="brand-en">NyayaSetu</span>
+        </a>
+        <div style="display:flex; align-items:center; gap:20px;">
+            <div class="lang-pill">
+                <label for="langSel">Lang:</label>
+                <select id="langSel" onchange="changeLang()">
+                    <option value="en">English</option>
+                    <option value="kn">ಕನ್ನಡ</option>
+                    <option value="hi">हिन्दी</option>
+                </select>
+            </div>
+            <div class="auth-actions">
+                {% if current_user.is_authenticated %}
+                    <span style="font-size:12px; color:var(--muted)">{{ current_user.email }}</span>
+                    <a href="/api/auth/logout" class="auth-link" onclick="event.preventDefault(); logoutUser();">Logout</a>
+                {% else %}
+                    <a href="/login" class="auth-link">Login</a>
+                    <a href="/login#register" class="auth-link" style="border:1px solid var(--gold); padding:4px 12px; border-radius:15px;">Join</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== HOME VIEW (Public) ===== -->
+    <div id="home-view">
+        <div class="panel left-panel">
+            <div class="glass">
+                <span class="emblem">⚖️</span>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div class="card-title" id="t-hearme">Hearme AI</div>
+                    <button class="hist-btn" onclick="showPanicHistory()" title="View SOS History">🕒 History</button>
+                </div>
+                <div class="card-sub" id="t-hearme-sub">Immediate Legal Assistance</div>
+                <div class="rule"></div>
+                <div class="sos-wrap">
+                    <div class="sos-ring" id="sos-ring" onclick="toggleSOS()">
+                        <span class="sos-text" id="sos-label">SOS</span>
+                    </div>
+                    <div id="sos-badge" class="live-badge hidden">
+                        <span class="live-dot"></span>
+                        <span id="t-mic">MICROPHONE ACTIVE</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="panel right-panel">
+            <div class="glass" id="nyaya-card">
+                <span class="emblem">🏛️</span>
+                <div class="card-title" id="t-nyaya">NyayaSetu</div>
+                <div class="card-sub" id="t-nyaya-sub">Governance & Legal Support</div>
+                <div class="rule"></div>
+                <p id="t-nyaya-body" style="font-size:13px; color:var(--muted); line-height:1.6; margin-bottom:20px">
+                    Your trusted bridge to legal aid, documentation, and governance in your language.
+                </p>
+                <button class="feature-btn" onclick="enterDash()" id="t-explore">Explore Features</button>
+            </div>
+
+            <!-- SOS Live Chat (shown during SOS) -->
+            <div class="glass hidden" id="sos-chat-card">
+                <div class="chat-h">
+                    <h3>🔴 Live Legal Link</h3>
+                    <button class="dismiss-btn" onclick="dismissSOS()">Dismiss</button>
+                </div>
+                <div class="chat-hist" id="sos-hist">
+                    <div class="bubble ai">Hearme AI is active. Speak clearly. Everything is private and secure.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== DASHBOARD VIEW (Session Protected) ===== -->
+    <div id="dashboard-view" class="hidden">
+        <div class="dash-hdr">
+            <button class="back-btn" onclick="exitDash()">← Return to Home</button>
+            <div>
+                <div class="dash-title" id="t-workspace">NyayaSetu Workspace</div>
+                <div class="dash-sub">Select a module to begin</div>
+            </div>
+        </div>
+
+        <!-- FEATURE TILES -->
+        <div id="features-menu">
+            <div class="tile" onclick="openModule('doc')">
+                <div class="tile-icon">📄</div>
+                <h3 id="t-tile1">Legal Doc Simplifier</h3>
+                <p id="t-tile1d">Upload documents, get plain-language summaries, ask questions in any language.</p>
+            </div>
+            <div class="tile" onclick="openModule('roadmap')">
+                <div class="tile-icon">🗺️</div>
+                <h3 id="t-tile2">Legal Roadmap</h3>
+                <p id="t-tile2d">Describe your situation and get a clear, step-by-step legal action plan.</p>
+            </div>
+            <div class="tile" onclick="openModule('assistant')">
+                <div class="tile-icon">🧑‍⚖️</div>
+                <h3 id="t-tile3">Legal Assistant</h3>
+                <p id="t-tile3d">Ask any legal question — rights, court procedures, compliance — answered simply.</p>
+            </div>
+            <div class="tile" onclick="openModule('roleplay')">
+                <div class="tile-icon">🎭</div>
+                <h3 id="t-tile4">Courtroom Assistant</h3>
+                <p id="t-tile4d">Real-time argument strategy during hearings using your evidence and case history.</p>
+            </div>
+        </div>
+
+        <!-- DOC SIMPLIFIER VIEW -->
+        <div id="doc-view" class="module-view hidden">
+            <button class="back-btn" style="margin-bottom:14px; align-self:flex-start" onclick="backToMenu()">← Back to Menu</button>
+            <div class="rag-layout">
+                <div class="doc-col">
+                    <div class="panel-box">
+                        <h4>Document Intelligence</h4>
+                        <div class="upload-z" id="upload-zone">
+                            <div class="up-icon">📄</div>
+                            <p>Upload document for instant simplification</p>
+                            <input type="file" id="doc-upload-file" hidden onchange="autoSimplifyDoc(event)">
+                            <button class="up-btn" onclick="document.getElementById('doc-upload-file').click()">Select Document</button>
+                        </div>
+                        <div id="summary-area" class="hidden" style="margin-top:10px">
+                            <p style="font-size:11px; color:var(--gold); letter-spacing:1px; margin-bottom:10px">EXECUTIVE SUMMARY</p>
+                            <div class="summary-txt" id="summary-txt"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="doc-col">
+                    <div class="panel-box" style="flex:1; display:flex; flex-direction:column">
+                        <h4>Interactive Legal Discovery</h4>
+                        <div class="chat-area" id="rag-hist">
+                            <div class="bubble ai">Upload documents to enable evidence-based questioning.</div>
+                        </div>
+                        <div class="input-row">
+                            <input type="text" id="rag-inp" placeholder="Ask about the evidence..." onkeypress="if(event.key==='Enter')sendRAG()">
+                            <button class="mic-btn" id="mic-rag" onclick="toggleMic('rag-inp')" title="Speak your query">🎤</button>
+                            <button class="send-b" onclick="sendRAG()">➤</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GENERIC CHAT VIEW (Roadmap & Assistant) -->
+        <div id="generic-view" class="module-view hidden">
+            <button class="back-btn" style="margin-bottom:14px; align-self:flex-start" onclick="backToMenu()">← Back</button>
+            <div class="panel-box" style="flex:1; display:flex; flex-direction:column; max-width:800px; margin:0 auto; width:100%">
+                <h4 id="chat-mode-title">Legal AI</h4>
+                <div class="chat-area" id="gen-hist">
+                    <div class="bubble ai" id="gen-welcome">Welcome! How can I assist you today?</div>
+                </div>
+                <div class="input-row">
+                    <input type="text" id="gen-inp" placeholder="Type your query..." onkeypress="if(event.key==='Enter')sendGen()">
+                    <button class="mic-btn" id="mic-gen" onclick="toggleMic('gen-inp')" title="Speak your query">🎤</button>
+                    <button class="send-b" onclick="sendGen()">➤</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- COURTROOM ASSISTANT VIEW (REAL-TIME) -->
+        <div id="rp-view" class="module-view hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                <button class="back-btn" onclick="backToMenu()">← Exit Courtroom</button>
+                <div style="display:flex; gap:15px; align-items:center;">
+                    <label class="accessibility-toggle">
+                        <input type="checkbox" id="ttsToggle"> 🔊 Audio Feedback
+                    </label>
+                    <button class="back-btn" id="courtStartBtn" onclick="toggleCourtRecording()" style="border-color:var(--crimson); color:var(--crimson);">
+                        Start Real-time Analysis
+                    </button>
+                </div>
+            </div>
+
+            <div class="panel-box" style="margin-bottom:15px; background:rgba(212,175,55,0.05)">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <p style="font-size:12px; color:var(--muted)">📁 Prepare Case Context (Evidence, History, Pleadings)</p>
+                    <input type="file" id="court-upload-file" multiple hidden onchange="handleFileSelect(event)">
+                    <button class="up-btn" onclick="document.getElementById('court-upload-file').click()" style="padding:4px 15px; font-size:11px">Upload Case History</button>
+                </div>
+            </div>
+
+            <div class="rp-grid">
+                <div class="rp-col opp">
+                    <h4>🔴 Opposing Counsel Feed</h4>
+                    <div class="feed-content" id="opp-txt">Awaiting transcription...</div>
+                </div>
+                <div class="rp-col def">
+                    <h4>🛡️ Defence Strategy (AI)</h4>
+                    <div class="feed-content" id="def-txt">Analyzing proceedings...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MODALS ===== -->
+    <div id="panic-history-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-hdr">
+                <h3>Hearme AI History</h3>
+                <button class="close-modal" onclick="closePanicHistory()">×</button>
+            </div>
+            <div id="panic-history-list" class="modal-body">
+                <!-- History items injected here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const AUTHENTICATED = {{ 'true' if current_user.is_authenticated else 'false' }};
+    </script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
